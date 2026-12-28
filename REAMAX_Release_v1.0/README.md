@@ -163,6 +163,111 @@ flowchart TD
 
 ---
 
+## Screenshots & Gallery
+
+### Web Portal & `REAMAX_Studio.exe` (Windows 10/11 Desktop)
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="assets/Device%20gallery/full%20overview.png" width="100%" /><br/><sub><b>Overview Dashboard</b> &amp; Quick Instrument Launcher</sub></td>
+    <td align="center" width="50%"><img src="assets/Device%20gallery/DMM%20pro.jpeg" width="100%" /><br/><sub><b>DMM Pro</b> — Live Reading, Rolling Trend &amp; Drift Histogram</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/Device%20gallery/scope%20.jpeg" width="100%" /><br/><sub><b>FFT Spectrum, Waterfall, Bode Plot</b> &amp; Protocol Decoder</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/generator.jpeg" width="100%" /><br/><sub><b>Signal Generator</b> — DAC1, Aux PWM, Sweeps &amp; Presets</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/Device%20gallery/logger.jpeg" width="100%" /><br/><sub><b>Logger &amp; Power</b> — IndexedDB + 1.375 MB LittleFS Archive</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/pinouts.jpeg" width="100%" /><br/><sub><b>IC &amp; Board Pinouts</b> — 302 Parts SVG Viewer (Studio .exe)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/Device%20gallery/image.png" width="100%" /><br/><sub><b>LCD Mirror (Main Menu)</b> &amp; Device Controls</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/screen%20mirror.jpeg" width="100%" /><br/><sub><b>LCD Mirror (Sine Scope)</b> &amp; Remote Keypad</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/Device%20gallery/screen.png" width="100%" /><br/><sub><b>LCD Mirror (Square Scope)</b> &amp; Quick App Switch</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/screen%20mirror%202.jpeg" width="100%" /><br/><sub><b>LCD Mirror (DMM Pro)</b> — Live Readings &amp; Brightness</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/Device%20gallery/screen%20mirror%20full%20screen.jpeg" width="100%" /><br/><sub><b>Fullscreen Crisp LCD Mirror</b> (F / Esc / double-click)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/systems.jpeg" width="100%" /><br/><sub><b>System &amp; Theme</b> — Bridge Status &amp; Live Flash Theme Sync</sub></td>
+  </tr>
+</table>
+
+### DST-210 Handheld Screens (`REAMAX™` Sapphire Glass UI)
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%286%29.png" width="100%" /><br/><sub><b>Main Menu</b> (240 MHz OK + Battery)</sub></td>
+    <td align="center" width="33%"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%285%29.png" width="100%" /><br/><sub><b>DMM Pro</b> (Max / Avg / Min)</sub></td>
+    <td align="center" width="33%"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2813%29.png" width="100%" /><br/><sub><b>Oscilloscope Pro</b> (2.61 kHz)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2814%29.png" width="100%" /><br/><sub><b>Scope Overlay</b> (Hold MODE)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2815%29.png" width="100%" /><br/><sub><b>Live 256-pt Hanning FFT</b></sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2818%29.png" width="100%" /><br/><sub><b>Apps Hub — Page 1/3</b> (Lab Tools)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2825%29.png" width="100%" /><br/><sub><b>NE555 Pinout</b> (DIP-8 U-Notch)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2826%29.png" width="100%" /><br/><sub><b>IRF540N</b> (TO-220 + N-MOS)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2828%29.png" width="100%" /><br/><sub><b>ESP-01 / 01S</b> RF Module</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2830%29.png" width="100%" /><br/><sub><b>Resistor Color Code</b> (4/5-Band)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2837%29.png" width="100%" /><br/><sub><b>Ohm's Law Calculator</b></sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2839%29.png" width="100%" /><br/><sub><b>3D Battery Discharge Calc</b></sub></td>
+  </tr>
+</table>
+
+<details>
+<summary><b>Click to view all remaining 24 DST-210 Handheld Screenshots</b></summary>
+<br/>
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%287%29.png" width="100%" /><br/><sub>Settings (8 Rows, Flash-Saved)</sub></td>
+    <td align="center" width="33%"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%288%29.png" width="100%" /><br/><sub>Wire ID (sine 1.0 kHz)</sub></td>
+    <td align="center" width="33%"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%289%29.png" width="100%" /><br/><sub>RS232 Tester (Protocol View)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2810%29.png" width="100%" /><br/><sub>RS232 Tester (ASCII / HEX Stream)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2811%29.png" width="100%" /><br/><sub>RS232 Tester (Large View)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2812%29.png" width="100%" /><br/><sub>RS232 9600 8N1 Decode</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2816%29.png" width="100%" /><br/><sub>Dual-Channel Logger (meter+scope)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2817%29.png" width="100%" /><br/><sub>DAC1 Signal Generator (PA4)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2819%29.png" width="100%" /><br/><sub>Apps Hub — Page 2/3 (Color &amp; Code)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2820%29.png" width="100%" /><br/><sub>Apps Hub — Page 3/3 (Circuits)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2821%29.png" width="100%" /><br/><sub>Aux UART0 Terminal (GPIO20/21)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2822%29.png" width="100%" /><br/><sub>I2C Bus Scanner (GPIO4/5)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2823%29.png" width="100%" /><br/><sub>LittleFS Offline Gallery</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2824%29.png" width="100%" /><br/><sub>IC Pinout Browser (IC 200)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2827%29.png" width="100%" /><br/><sub>SI2302 SOT-23 + N-MOS</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2829%29.png" width="100%" /><br/><sub>Aux PWM Output (GPIO10)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2831%29.png" width="100%" /><br/><sub>Inductor Color Code (4/5-Band)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2832%29.png" width="100%" /><br/><sub>Value → Color Band (E24 Match)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2833%29.png" width="100%" /><br/><sub>SMD Resistor Code (472 / EIA-96)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2834%29.png" width="100%" /><br/><sub>Capacitor Code (104K → 100 nF)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2835%29.png" width="100%" /><br/><sub>Inductor Code (101 → 100 µH)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2836%29.png" width="100%" /><br/><sub>Series / Parallel Resistors</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2838%29.png" width="100%" /><br/><sub>Voltage Drop (AWG 20)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2840%29.png" width="100%" /><br/><sub>Battery Discharge Curve (Li-Ion)</sub></td>
+  </tr>
+</table>
+</details>
+
+---
+
 ## Installation & Flashing Guide
 
 ### Step 1 — Flash DST-210 Update Binary
