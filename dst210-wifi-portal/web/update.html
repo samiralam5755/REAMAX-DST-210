@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REAMAX™ DST-210 — OTA Update</title>
+<style>
+  :root{--bg:#070B12;--card:#0E1726;--line:#1E2E44;--text:#F2F7FF;--muted:#637B96;--brass:#00D2FF;--ok:#22E58A;--err:#FF5A6E;--mono:ui-monospace,Consolas,monospace;--serif:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:22px}
+  .wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  h1{margin:0;font-family:var(--serif);font-size:24px;font-weight:600;color:var(--text);letter-spacing:.2px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+  a.btn,button{appearance:none;border:1px solid var(--line);background:#1f242e;color:var(--text);padding:9px 15px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
+  button.pri{background:var(--brass);color:#04101A;border-color:transparent}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  input[type=file],input[type=password]{width:100%;background:#0c0e12;border:1px dashed var(--line);color:var(--text);padding:12px;border-radius:8px;font-size:13px}
+  .bar{height:10px;background:#0c0e12;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--ok));transition:width .15s}
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-family:var(--mono);font-size:12px}
+  .kv div{background:#0c0e12;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--muted)}
+  .kv b{display:block;color:var(--text);margin-top:2px;font-size:13px}
+  .msg{font-size:13px;padding:10px 12px;border-radius:8px;display:none}
+  .msg.ok{display:block;border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.1);color:var(--ok)}
+  .msg.err{display:block;border:1px solid rgba(229,107,111,.4);background:rgba(229,107,111,.1);color:var(--err)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1><img src="/logo.jpg" alt="REAMAX" style="height:34px;vertical-align:middle;border-radius:6px;margin-right:8px">REAMAX&trade; OTA Update</h1>
+    <div style="display:flex;gap:8px">
+      <a class="btn" href="/wifi">Wi-Fi Setup</a>
+      <a class="btn" href="/">&larr; Lab Portal</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="kv">
+      <div>Current Firmware<b id="curFw">-</b></div>
+      <div>Sketch / Free OTA Slot<b id="curSz">-</b></div>
+    </div>
+    <label style="font-size:12px;color:var(--muted)">Portal PIN (only if enabled)
+      <input type="password" id="pin" placeholder="Leave blank if no PIN set">
+    </label>
+    <label style="font-size:12px;color:var(--muted)">Select ESP32-C3 <code>firmware.bin</code> (from <code>.pio/build/esp32c3/</code>)
+      <input type="file" id="binFile" accept=".bin">
+    </label>
+    <div class="bar"><div id="prog"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)">
+      <span id="pct">Idle</span>
+      <button class="pri" id="upBtn">Upload &amp; Flash OTA</button>
+    </div>
+    <div class="msg" id="msg"></div>
+    <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.45">
+      Safe dual-slot OTA: verifies ESP32 magic byte (<code>0xE9</code>) before writing. Do not power off DST-210 during upload.
+      (DST-210 main AT32F403A firmware updates still use FNIRSI USB <code>MODE</code> mode.)<br>
+      <b>REAMAX&trade;</b> — Developed by <b>Samir Alam</b>
+    </p>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+function show(t, ok) { $('msg').textContent = t; $('msg').className = 'msg ' + (ok ? 'ok' : 'err'); }
+async function info() {
+  try {
+    const r = await fetch('/api/info', { cache: 'no-store' });
+    const d = await r.json();
+    $('curFw').textContent = d.fw || '-';
+    $('curSz').textContent = `${Math.round((d.sketchSize||0)/1024)} KB / ${Math.round((d.freeSketch||0)/1024)} KB`;
+  } catch {}
+}
+info();
+$('upBtn').onclick = () => {
+  const f = $('binFile').files[0];
+  if (!f) { show('Please choose firmware.bin first.', false); return; }
+  const fd = new FormData();
+  fd.append('firmware', f, f.name);
+  const xhr = new XMLHttpRequest();
+  xhr.open('POST', '/api/ota');
+  const pin = $('pin').value.trim();
+  if (pin) xhr.setRequestHeader('X-Portal-Pin', pin);
+  $('upBtn').disabled = true;
+  $('pct').textContent = 'Uploading 0%';
+  xhr.upload.onprogress = e => {
+    if (e.lengthComputable) {
+      const p = Math.round(e.loaded * 100 / e.total);
+      $('prog').style.width = p + '%';
+      $('pct').textContent = `Uploading ${p}% (${Math.round(e.loaded/1024)} KB)`;
+    }
+  };
+  xhr.onload = () => {
+    $('upBtn').disabled = false;
+    try {
+      const r = JSON.parse(xhr.responseText);
+      show(r.msg || (r.ok ? 'OTA complete! Rebooting...' : 'OTA failed'), !!r.ok);
+      if (r.ok) { $('pct').textContent = 'Rebooting... reload in 8 s'; setTimeout(() => location.href = '/', 8000); }
+    } catch { show('HTTP ' + xhr.status, false); }
+  };
+  xhr.onerror = () => { $('upBtn').disabled = false; show('Upload connection lost.', false); };
+  xhr.send(fd);
+};
+</script>
+</body>
+</html>
