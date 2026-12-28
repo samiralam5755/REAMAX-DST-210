@@ -83,6 +83,12 @@ flowchart TD
 
 ## Hardware Wiring Guide (A to Z)
 
+<div align="center">
+  <img src="assets/REAMAX%20DST-210%20Wiring%20With%20ESP32-C3.png" alt="REAMAX™ DST-210 Wiring Diagram with ESP32-C3 SuperMini" width="100%" />
+  <br/>
+  <sub><b>Connection Diagram:</b> FNIRSI DST-210 (AT32F403A LQFP-100) ↔ ESP32-C3 SuperMini</sub>
+</div>
+
 > **CRITICAL SAFETY & ISOLATION WARNING**
 > - Connect the ESP32-C3 **ONLY** to the **MCU / USB-C ground domain** of the DST-210 (`AT32F403A LQFP-100`).
 > - **NEVER** wire ESP32-C3 pins to the isolated `SD7501` multimeter domain.
