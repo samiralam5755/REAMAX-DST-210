@@ -99,6 +99,8 @@ flowchart TD
 | **3.3 V Power** | **`VDD` (Pin 50)** *(or dedicated ≥ 500 mA 3.3 V LDO)* | **`3V3`** | Add **100–470 µF** low-ESR cap across `3V3`/`GND` near ESP32-C3 |
 | **Ground** | **`VSS` (Pin 49)** | **`GND`** | Short solid MCU-side return (NOT multimeter COM) |
 
+<img src="assets/REAMAX DST-210 Wiring With ESP32-C3.png" alt="REAMAX DST-210 ESP32-C3 Connection" width="210" />
+
 ### Optional Auxiliary Engineer I/O Header (3.3 V Only)
 
 | ESP32-C3 Pin | External Target | Unlocked Feature |
