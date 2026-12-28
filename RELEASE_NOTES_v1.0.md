@@ -1,9 +1,9 @@
 # REAMAX™ DST-210 Lab Suite — v1.0.0
 
-**Open Source (MIT License) · Dual-Domain Handheld Firmware · ESP32-C3 Wi-Fi Bridge · Windows 10/11 Desktop App**
+**Open Source (MIT License) · Credit: [zeromem0 / aprecio](https://github.com/zeromem0/aprecio) · Handheld Firmware · ESP32-C3 Wi-Fi Bridge · Windows 10/11 Desktop App**
 
 ## Release Assets (Download & Flash)
-- **`DST-210/APP_DST-210_V0.1.0_251030.bin`** — Dual-boot REAMAX™ update for FNIRSI DST-210 (V0.1.0 hardware, 1 MB Flash). Normal `POWER` boots REAMAX™; `RUN + POWER` boots untouched stock FNIRSI V0.1.0.
+- **`DST-210/APP_DST-210_V0.1.0_251030.bin`** — Dual-boot REAMAX™ update for FNIRSI DST-210 (V0.1.0 hardware, 1 MB Flash). Normal `POWER` boots untouched stock FNIRSI V0.1.0; **`RUN + POWER`** boots REAMAX™.
 - **`ESP32-C3/bootloader.bin` + `partitions.bin` + `firmware.bin`** — First-time USB flash (`0x00000` / `0x08000` / `0x10000`) or OTA update (`firmware.bin` via `http://192.168.4.1/update`).
 - **`Windows_App/REAMAX_Studio.exe`** — Standalone Windows 10/11 (x64) desktop app supporting **both Wi-Fi & USB COM**, persistent profile, and **302-part SVG Pinout Reference** (no Python/Node needed).
 - **`SHA256SUMS.txt`** — Verify integrity of every binary before flashing.
@@ -18,7 +18,7 @@
 - **Handheld `Apps` Hub:** 15 offline tools + **302 offline IC / MOSFET / BJT / TRIAC / ESP / AVR / Arduino pinouts**.
 
 ## Safety Note
-- **NEVER** probe AC mains or high-voltage circuits while DST-210 is connected to a grounded PC via USB! Use **Wi-Fi mode** for isolated measurements.
+- **CRITICAL:** Wi-Fi mode removes the PC from the circuit, **but it does NOT isolate the BNC oscilloscope input.** BNC ground is tied directly to MCU and USB-C ground — **NEVER** connect the scope probe to AC mains even in Wi-Fi mode, or the USB connector may become live. Only the **multimeter (SD7501)** side is isolated.
 
 ## Credits
 Released under the **MIT License** — Copyright © 2026 REAMAX™.  

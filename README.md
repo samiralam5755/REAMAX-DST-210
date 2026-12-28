@@ -13,6 +13,7 @@
 ![Mode](https://img.shields.io/badge/Connectivity-Wi--Fi%20%2B%20USB%20COM-F59E0B?style=for-the-badge)
 
 **© REAMAX™ — Open Source under the [MIT License](LICENSE).**  
+**Upstream Credit:** Special thanks to **[zeromem0](https://github.com/zeromem0)** (**[aprecio](https://github.com/zeromem0/aprecio)**, MIT License) for the foundational DST-210 firmware components and hardware research.  
 *Contributions, forks, custom hardware mods, and bug reports are welcome!*
 
 </div>
@@ -38,8 +39,8 @@
 ```mermaid
 flowchart LR
     subgraph HANDHELD["FNIRSI DST-210 (AT32F403A @ 240 MHz)"]
-        FW["REAMAX™ Firmware\n(Normal POWER)"]
-        STK["Stock FNIRSI V0.1.0\n(RUN + POWER)"]
+        FW["REAMAX™ Firmware\n(RUN + POWER)"]
+        STK["Stock FNIRSI V0.1.0\n(Normal POWER)"]
         DAC["DAC1 Signal Gen\n(PA4)"]
         SC["1-CH Oscilloscope\n+ 256-pt FFT"]
         DMM["SD7501 DMM\n+ Instant Buzzer"]
@@ -74,8 +75,8 @@ flowchart LR
 ```mermaid
 flowchart TD
     PWR["Press DST-210 Power"] --> CHK{"Holding RUN button?"}
-    CHK -->|"No (Normal POWER)"| RMX["REAMAX™ DST-210\n240 MHz · Wi-Fi + Glass UI"]
-    CHK -->|"Yes (RUN + POWER)"| STOCK["Stock FNIRSI V0.1.0\n100% Untouched Fallback"]
+    CHK -->|"No (Normal POWER)"| STOCK["Stock FNIRSI V0.1.0\n100% Untouched Default"]
+    CHK -->|"Yes (RUN + POWER)"| RMX["REAMAX™ DST-210\n240 MHz · Wi-Fi + Glass UI"]
     RMX --> MODE["Menu / DMM / Scope / Gen\nWire ID / RS232 / Apps / Settings"]
 ```
 
@@ -93,7 +94,7 @@ flowchart TD
 > - Connect the ESP32-C3 **ONLY** to the **MCU / USB-C ground domain** of the DST-210 (`AT32F403A LQFP-100`).
 > - **NEVER** wire ESP32-C3 pins to the isolated `SD7501` multimeter domain.
 > - **NEVER** power ESP32-C3 from **`VDDA` (Pin 22)** — analog rail noise/dropout degrades ADC accuracy and resets the MCU.
-> - **Direct USB COM Safety:** **NEVER** probe AC mains or high-voltage circuits while the DST-210 is plugged into a grounded PC via USB! Use **Wi-Fi mode** for isolated bench measurements.
+> - **CRITICAL OSCILLOSCOPE / MAINS SAFETY WARNING:** Wi-Fi mode removes the PC from the circuit, **but it does NOT isolate the BNC oscilloscope input.** The BNC ground is tied directly to the MCU ground and USB-C connector shell — **NEVER connect the scope probe to AC mains**, even in Wi-Fi mode, or the USB connector and internal electronics can become **LIVE**. **Only the SD7501 multimeter side is isolated.** Use only the isolated multimeter inputs for mains voltage measurements (within device ratings).
 > - All ESP32-C3 Aux GPIOs are **3.3 V logic ONLY**.
 
 ### Core Internal Link (AT32F403A LQFP-100 ↔ ESP32-C3 SuperMini)
@@ -122,7 +123,7 @@ flowchart TD
 2. Confirm crossed UART: **`PB10 → GPIO7`** and **`PB11 ← GPIO6`**.
 3. Verify `3V3 ≤ 3.6 V` and bulk decoupling capacitor (`100–470 µF`) soldered close to ESP32-C3.
 4. Keep UART wires short (`< 8 cm`), away from the BNC front-end and switching inductor.
-5. Normal **`POWER`** → confirm **`240 MHz [OK ✓]`** on the menu bar and Wi-Fi SSID **`REAMAX-DST-210`**.
+5. Hold **`RUN` + `POWER`** → confirm **`240 MHz [OK ✓]`** on the menu bar and Wi-Fi SSID **`REAMAX-DST-210`**. *(Normal `POWER` boots stock FNIRSI V0.1.0.)*
 
 ---
 
@@ -226,15 +227,15 @@ flowchart TD
   <tr>
     <td align="center" width="33%"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%287%29.png" width="100%" /><br/><sub>Settings (8 Rows, Flash-Saved)</sub></td>
     <td align="center" width="33%"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%288%29.png" width="100%" /><br/><sub>Wire ID (sine 1.0 kHz)</sub></td>
-    <td align="center" width="33%"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%289%29.png" width="100%" /><br/><sub>RS232 Tester (Protocol View)</sub></td>
+    <td align="center" width="33%"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%289%29.png" width="100%" /><br/><sub>RS232 Tester (Protocol View — ~1 kHz test wave*)</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2810%29.png" width="100%" /><br/><sub>RS232 Tester (ASCII / HEX Stream)</sub></td>
-    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2811%29.png" width="100%" /><br/><sub>RS232 Tester (Large View)</sub></td>
-    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2812%29.png" width="100%" /><br/><sub>RS232 9600 8N1 Decode</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2810%29.png" width="100%" /><br/><sub>RS232 Tester (Stream — 0x55/"p" ambiguity*)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2811%29.png" width="100%" /><br/><sub>RS232 Tester (Large View — ~1 kHz wave*)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2812%29.png" width="100%" /><br/><sub>RS232 9600 8N1 View (~1 kHz test wave*)</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2816%29.png" width="100%" /><br/><sub>Dual-Channel Logger (meter+scope)</sub></td>
+    <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2816%29.png" width="100%" /><br/><sub>Logger Ready/Idle (press RUN to record, AUTO live)</sub></td>
     <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2817%29.png" width="100%" /><br/><sub>DAC1 Signal Generator (PA4)</sub></td>
     <td align="center"><img src="assets/Device%20gallery/REAMAX-dst210-screen%20%2819%29.png" width="100%" /><br/><sub>Apps Hub — Page 2/3 (Color &amp; Code)</sub></td>
   </tr>
@@ -266,6 +267,11 @@ flowchart TD
 </table>
 </details>
 
+> **\*Notes on Screenshots & Proper Tool Usage**
+> - **Wire ID vs RS232 Tester:** Always run **Wire ID** (*AprecID*) **first** to identify what kind of signal is on the line, then pick the matching tool. The **RS232 Tester** assumes the line carries serial data — a periodic ~1 kHz square wave mathematically mimics repeated `"p"` (`9600 7E1`) or `"U"`/`0x55` in any serial decoder (not real serial data). True RS232 Bus Health also requires at least **±3 V** swings (TTL/low-voltage signals show `BAD` / no RS232 activity).
+> - **Real Serial Test:** Connect a real UART target, or set the DST-210 **Generator** to **`TTL 9600 8N1`** and probe its output to see genuine readable text.
+> - **Logger Screenshot `(16)`:** Shows the **Ready / Idle** screen — press **`RUN`** to start recording, or **`AUTO`** for live view.
+
 ---
 
 ## Installation & Flashing Guide
@@ -274,7 +280,7 @@ flowchart TD
 1. Hold **`MODE`** on the DST-210 and plug a USB data cable into your PC.
 2. When the FNIRSI bootloader drive appears, copy **`DST-210/APP_DST-210_V0.1.0_251030.bin`** onto the drive.
 3. Wait for the device to finish updating and reboot.
-4. Confirm normal **`POWER`** shows **`REAMAX™`** splash and **`240 MHz [OK ✓]`** in the Menu bar. *(Hold **`RUN` + `POWER`** anytime to boot stock V0.1.0.)*
+4. Hold **`RUN` + `POWER`** to boot **`REAMAX™`** and confirm **`240 MHz [OK ✓]`** in the Menu bar. *(Normal **`POWER`** boots untouched stock **FNIRSI V0.1.0**.)*
 
 ### Step 2 — Flash ESP32-C3 SuperMini
 **First-Time USB Flash** *(using `esptool` or Espressif Flash Download Tool @ `460800` baud, 4 MB Flash, `DIO`)*:
@@ -291,7 +297,7 @@ flowchart TD
 1. Double-click **`Windows_App/REAMAX_Studio.exe`** — no installation, Python, or Node required.
 2. First launch on Windows may display SmartScreen (*unsigned binary*): click **`More info → Run anyway`**.
 3. **Wi-Fi Mode:** Connect PC to `REAMAX-DST-210` (or home STA IP) → enter IP in top **`Wi-Fi Host`** bar → **`Connect Wi-Fi`**.
-4. **USB Mode:** Plug DST-210 via USB → check **`USB Ports:`** in top bar → click header **`USB COM`** → select port. *(⚠️ Never probe AC mains in USB mode!)*
+4. **USB Mode:** Plug DST-210 via USB → check **`USB Ports:`** in top bar → click header **`USB COM`** → select port. *(⚠️ Never connect the scope BNC probe to AC mains in either USB or Wi-Fi mode — BNC GND is tied to MCU & USB-C GND!)*
 5. Settings, Themes, Wi-Fi Host IP, PIN, Bode Sweeps, and Logs persist automatically in **`%LOCALAPPDATA%\REAMAX_Studio\profile`**.
 
 ### Step 4 — Standalone Web Portal (Without Windows App)
